@@ -1,0 +1,33 @@
+<% layout('/layouts/boilerplate') -%>
+
+<div class="auth-container">
+  <a href="/" class="auth-brand">College<span>Event</span>Hub</a>
+
+  <div class="auth-card">
+    <h1>Verify your email</h1>
+    <p class="auth-subtitle">Enter the 6-digit code sent to <%= email %></p>
+
+    <form action="/users/verify-otp" method="POST">
+      <input type="hidden" name="email" value="<%= email %>" />
+
+      <div class="auth-field">
+        <label for="otp">OTP</label>
+        <input
+          type="text"
+          name="otp"
+          id="otp"
+          placeholder="6-digit code"
+          maxlength="6"
+          required
+        />
+      </div>
+
+      <button type="submit" class="auth-submit">Verify</button>
+    </form>
+
+        <form action="/users/resend-otp" method="POST" class="mt-3">
+      <input type="hidden" name="email" value="<%= email %>" />
+      <button type="submit" class="auth-submit">Resend OTP</button>
+    </form>
+  </div>
+</div>

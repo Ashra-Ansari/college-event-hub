@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 const passportLocalMongoose = require("passport-local-mongoose").default;
@@ -9,11 +10,23 @@ const userSchema = new Schema(
       required: true,
       unique: true,
     },
+    studentId: {
+      type: String,
+      unique: true,
+      sparse: true,
+    },
+        otp: Number,
+    otpExpires: Date,
+    isVerified: {
+      type: Boolean,
+      default: false,
+    },
     role: {
       type: String,
       enum: ["student", "organizer"],
-      // default: "student",
+      required: true
     },
+    
   },
   { timestamps: true },
 );

@@ -32,13 +32,17 @@ College Event Hub serves as a centralized platform for managing and exploring co
 * Manage Event Details
 * Monitor User Reviews
 
-### 🔐 Security & Access Control
+## Security & Access Control
 
-* Secure Authentication using Passport.js
-* Session-Based Login Management
-* Protected Routes
-* Role-Based Authorization (Admin & User)
-* Input Validation & Error Handling
+College Event Hub is restricted to students of the college.
+
+- **Student allowlist:** only students present in the college's records (Student ID + email) can sign up. Anyone else is rejected with "You are not an authorized student."
+- **Email OTP verification:** after signing up, a 6-digit OTP (valid for 5 minutes) is emailed to the student. The account is activated only after the OTP is verified, so nobody can register with someone else's details. Expired OTPs can be resent.
+- **Role-based access:** roles (student / organizer) come from the college records, not from the sign-up form. Only organizers can create events; students can view and register.
+- **One account per student:** duplicate registrations are blocked.
+- **Secrets:** database URL, session secret and email credentials are kept in a `.env` file and never committed.
+
+> The student list in this project is dummy data (100 records). In a real deployment, the college admin would upload the official list.
 
 ---
 
@@ -73,17 +77,6 @@ College Event Hub serves as a centralized platform for managing and exploring co
 * Joi (Validation)
 * Method-Override
 * Connect-Flash
-
----
-
-## 🔒 Security Features
-
-* Password Authentication with Passport.js
-* Protected Application Routes
-* Role-Based Authorization
-* Server-Side Input Validation
-* Centralized Error Handling Middleware
-* Secure Session Management
 
 ---
 
@@ -132,16 +125,26 @@ CLOUD_API_SECRET=your_cloudinary_api_secret
 ATLASDB_URL=your_mongodb_atlas_connection_string
 
 SECRET=your_session_secret
+SMTP_USER=your_gmail_address
+SMTP_PASS=your_gmail_app_password
+
 ```
 
 > ⚠️ Never commit the `.env` file or expose your MongoDB, Cloudinary, or session credentials publicly.
 
-### 4. Start the Application
+### 4. Load the Student List
+
+Load the dummy student records (100 students) into MongoDB. Run this once:
+
+```bash
+node seedStudents.js
+```
+
+### 5. Start the Application
 
 Run the application using:
 
 ```bash
 node app.js
 ```
-
 The application will start on the port configured in `app.js`.
