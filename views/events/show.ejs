@@ -9,8 +9,7 @@
   <div class="event-card mx-auto p-4">
 
     <ul class="event-details list-unstyled mb-4">
-      <i><li><strong>Owner:</strong> <%= event.owner.username %></li></i>
-      <li><strong>Description:</strong> <%= event.description %></li>
+<i><li><strong>Owner:</strong> <%= event.owner ? event.owner.username : "Deleted user" %></li></i>      <li><strong>Description:</strong> <%= event.description %></li>
       <li><strong>Category:</strong> <%= event.category %></li>
       <li><strong>Date:</strong> <%= event.date %></li>
       <li><strong>Time:</strong> <%= event.time %></li>
@@ -59,8 +58,7 @@
 
 <!-- Edit/Delete Buttons -->
 
-    <% if(currentUser && currentUser._id.equals(event.owner._id)) { %>
-   
+<% if(currentUser && event.owner && currentUser._id.equals(event.owner._id)) { %>   
     <div class="d-flex justify-content-center gap-3 my-4">
 
       <form method="get" action="/events/<%= event._id %>/edit">
@@ -119,8 +117,7 @@
       <% for(review of event.reviews) { %>
         <div class="card mb-3 p-3">
 
-          <p class="mb-1"><b>@<%= review.author.username %></b></p>
-          <p class="starability-result card-text" data-rating="<%= review.rating %>">
+<p class="mb-1"><b>@<%= review.author ? review.author.username : "Deleted user" %></b></p>          <p class="starability-result card-text" data-rating="<%= review.rating %>">
           </p>
           <p class="mb-1"><%= review.comment %></p>
           <form action="/events/<%= event._id %>/reviews/<%= review._id %>?_method=DELETE" method="post" class="text-end mt-2">
